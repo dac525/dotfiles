@@ -1,0 +1,23 @@
+
+# Capture the operating system name
+OS_TYPE=$(uname)
+
+# Test the operating system
+if [[ "$OS_TYPE" == "Darwin" ]]; then
+  [[ -f /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ "$OS_TYPE" == "Linux" ]]; then
+  [[ -f /home/linuxbrew/.linuxbrew/bin/brew ]] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+else
+  echo " You are running on an unsupported OS ($OS_TYPE)."
+fi
+
+# Add Go bin to Path
+if go env &>|grep GOPATH &>/dev/null; then export PATH=$(go env GOPATH)/bin:$PATH; fi
+
+# Add local bin dirs to path
+export PATH=$HOME/bin:$HOME/.local/bin:$PATH
+
+# Added by OrbStack: command-line tools and integration
+# This won't be added again if you remove it.
+source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+

@@ -1,0 +1,20 @@
+[user]
+	name = Doug Collier
+	email = 540588+doucol@users.noreply.github.com
+[url "git@github.com:"]
+	insteadof = https://github.com/
+[init]
+	defaultbranch = main
+[merge]
+	tool = p4merge
+[mergetool "p4merge"]
+	path = p4merge
+[mergetool]
+	prompt = false
+	keepBackup = false
+[diff]
+	tool = p4merge
+[difftool "p4merge"]
+	path = p4merge
+[difftool]
+	prompt = false
