@@ -10,7 +10,7 @@ alias bupg='brew upgrade'
 alias nvchad='NVIM_APPNAME=nvchad nvim'
 alias lg=lazygit
 alias zj='zellij'
-alias agent=agent
+#alias agent=agent
 alias p4merge=/Applications/p4merge.app/Contents/Resources/launchp4merge
 alias goland='/Applications/GoLand.app/Contents/MacOS/goland 2>/dev/null'
 alias cdev='cd /Users/doug/dev'
