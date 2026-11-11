@@ -5,15 +5,15 @@ Include ~/.orbstack/ssh/config
 
 # Global macOS settings for all SSH connections
 Host *
-  AddKeysToAgent yes
+  #AddKeysToAgent yes
   #UseKeychain yes
   IdentitiesOnly yes
   IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 
 # GitHub-specific configuration using a named key
-Host github.com
-  HostName github.com
-  SetEnv TERM=xterm-256color
-  User git
-  IdentityFile ~/.ssh/id_ed25519_github
+# Host github.com
+#   HostName github.com
+#   SetEnv TERM=xterm-256color
+  # User git
+  # IdentityFile ~/.ssh/id_ed25519_github
 

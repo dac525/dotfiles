@@ -12,7 +12,7 @@ else
 fi
 
 # Add Go bin to Path
-if go env &>|grep GOPATH &>/dev/null; then export PATH=$(go env GOPATH)/bin:$PATH; fi
+if go env|grep GOPATH &>/dev/null; then export PATH=$(go env GOPATH)/bin:$PATH; fi
 
 # Add local bin dirs to path
 export PATH=$HOME/bin:$HOME/.local/bin:$PATH
