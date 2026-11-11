@@ -6,7 +6,7 @@ Include ~/.orbstack/ssh/config
 # Global macOS settings for all SSH connections
 Host *
   AddKeysToAgent yes
-  UseKeychain yes
+  #UseKeychain yes
   IdentitiesOnly yes
   IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 
