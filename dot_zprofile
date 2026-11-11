@@ -17,6 +17,9 @@ if go env|grep GOPATH &>/dev/null; then export PATH=$(go env GOPATH)/bin:$PATH; 
 # Add local bin dirs to path
 export PATH=$HOME/bin:$HOME/.local/bin:$PATH
 
+# force ssh through 1Password
+export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
+
 # Added by OrbStack: command-line tools and integration
 # This won't be added again if you remove it.
 source ~/.orbstack/shell/init.zsh 2>/dev/null || :
