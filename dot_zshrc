@@ -142,3 +142,5 @@ function get_os_icon() {
 # Append the icon dynamically to the start of your Oh-My-Zsh prompt
 PROMPT="\$(get_os_icon) $PROMPT"
 
+# Set default 1Password account for CLI
+export OP_ACCOUNT=my.1password.com
