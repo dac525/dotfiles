@@ -2,6 +2,7 @@
 # This only works if it's at the top of ssh_config (before any Host blocks).
 # This won't be added again if you remove it.
 Include ~/.orbstack/ssh/config
+Include ~/.ssh/1Password/config
 
 # Global default: Route all hosts through 1Password
 Host *
@@ -12,22 +13,4 @@ Host *
 {{- end }}
     # Prevent SSH from trying every key indiscriminately if a host specifies one
     IdentitiesOnly yes
-
-# Optional: Host-specific overrides or defaults
-Host github.com
-    User git
-
-# Global macOS settings for all SSH connections
-# Host *
-#   #AddKeysToAgent yes
-#   #UseKeychain yes
-#   IdentitiesOnly yes
-#   IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-
-# GitHub-specific configuration using a named key
-# Host github.com
-#   HostName github.com
-#   SetEnv TERM=xterm-256color
-  # User git
-  # IdentityFile ~/.ssh/id_ed25519_github
 
