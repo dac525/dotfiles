@@ -19,5 +19,5 @@ alias cdev='cd /Users/doug/dev'
 alias cm=chezmoi
 
 orb() {
-  OP_SERVICE_ACCOUNT_TOKEN="op://Private/qohdnd2gh22sofy6rkmmqidsdq/credential" op run --no-masking -- /usr/local/bin/orb -m "${1:-ubuntu}"
+  OP_SERVICE_ACCOUNT_TOKEN=op://Private/qohdnd2gh22sofy6rkmmqidsdq/credential op run --no-masking -- /usr/local/bin/orb -m "${1:-ubuntu}"
 }
