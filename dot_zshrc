@@ -109,8 +109,7 @@ if [[ -n "$CURSOR_AGENT" ]]; then
 fi
 
 # Personal stuff
-[ ! -f "$HOME/.dac-aliases" ] || source "$HOME/.dac-aliases"
-[ ! -f "$HOME/.dac-secrets" ] || source "$HOME/.dac-secrets"
+[ ! -f "$HOME/.dac-include" ] || source "$HOME/.dac-include"
 
 
 # The next line updates PATH for the Google Cloud SDK.
@@ -130,7 +129,3 @@ function get_os_icon() {
 
 # Append the icon dynamically to the start of your Oh-My-Zsh prompt
 PROMPT="\$(get_os_icon) $PROMPT"
-
-orb() {
-  OP_SERVICE_ACCOUNT_TOKEN="op://Private/qohdnd2gh22sofy6rkmmqidsdq/credential" op run --no-masking -- /usr/local/bin/orb -m "${1:-ubuntu}"
-}
