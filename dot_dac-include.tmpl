@@ -6,19 +6,16 @@ export GITHUB_REPOSITORY_OWNER={{ onepasswordRead "op://1Password-CLI-Secrets/ck
 
 alias vim=nvim
 alias vimrc='vim ~/.zshrc'
-alias vimgh='vim ~/.config/ghostty/config'
 alias aupd='sudo apt update'
 alias aupg='sudo apt upgrade'
 alias bupd='brew update'
 alias bupg='brew upgrade'
-alias nvchad='NVIM_APPNAME=nvchad nvim'
 alias lg=lazygit
 alias zj='zellij'
-alias p4merge=/Applications/p4merge.app/Contents/Resources/launchp4merge
+alias p4merge='/Applications/p4merge.app/Contents/Resources/launchp4merge'
 alias cdev='cd /Users/doug/dev'
 alias cm=chezmoi
 
 orb() {
-  #OP_SERVICE_ACCOUNT_TOKEN="op://Private/qohdnd2gh22sofy6rkmmqidsdq/credential" op run --no-masking -- /usr/local/bin/orb -m "${1:-ubuntu}"
-  OP_SERVICE_ACCOUNT_TOKEN="op://Private/qohdnd2gh22sofy6rkmmqidsdq/credential" op run -- /usr/local/bin/orb -m "${1:-ubuntu}"
+  OP_SERVICE_ACCOUNT_TOKEN="op://Private/qohdnd2gh22sofy6rkmmqidsdq/credential" op run --no-masking -- /usr/local/bin/orb -m "${1:-ubuntu}"
 }
