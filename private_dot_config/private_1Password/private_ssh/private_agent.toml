@@ -31,5 +31,8 @@
 [[ssh-keys]]
 vault = "Private"
 
+[[ssh-keys]]
+vault = "1Password-CLI-Secrets"
+
 # [[ssh-keys]]
 # vault = "Employee"
