@@ -2,7 +2,7 @@
 
 # used with goreleaser
 export GITHUB_TOKEN={{ onepasswordRead "op://1Password-CLI-Secrets/GoReleaser secret/credential" | shellQuote }}
-export GITHUB_REPOSITORY_OWNER={{ onepasswordRead "op://1Password-CLI-Secrets/ckbql2sggc7wlcl4fq4ggate2y/credential" | shellQuote }}
+export GITHUB_REPOSITORY_OWNER=doucol
 
 alias vim=nvim
 alias vimrc='vim ~/.zshrc'
@@ -17,8 +17,6 @@ alias cdev='cd /Users/doug/dev'
 alias cm=chezmoi
 
 orb() {
-  ORBENV="OP_SERVICE_ACCOUNT_TOKEN" OP_SERVICE_ACCOUNT_TOKEN="op://Private/767byrqooccuygddrgxj6toevm/credential" \
+  ORBENV="OP_SERVICE_ACCOUNT_TOKEN" OP_SERVICE_ACCOUNT_TOKEN=$(op read "op://Private/767byrqooccuygddrgxj6toevm/credential") \
     op run --no-masking -- /usr/local/bin/orb -m "${1:-ubuntu}"
-  # ORBENV="OP_SERVICE_ACCOUNT_TOKEN" OP_SERVICE_ACCOUNT_TOKEN=$(op read "op://Private/767byrqooccuygddrgxj6toevm/credential") \
-  #   op run --no-masking -- /usr/local/bin/orb -m "${1:-ubuntu}"
 }
