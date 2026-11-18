@@ -17,7 +17,6 @@ alias cdev='cd /Users/doug/dev'
 alias cm=chezmoi
 
 orb() {
-  export ORBENV="OP_SERVICE_ACCOUNT_TOKEN:${ORBENV:+:$ORBENV}"
-  echo $ORBENV
+  export ORBENV="OP_SERVICE_ACCOUNT_TOKEN${ORBENV:+:$ORBENV}"
   OP_SERVICE_ACCOUNT_TOKEN=$(op read "op://Private/767byrqooccuygddrgxj6toevm/credential") op run --no-masking -- /usr/local/bin/orb -m "${1:-ubuntu}"
 }
