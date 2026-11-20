@@ -8,11 +8,7 @@ Include ~/.ssh/1Password/config
 
 # Global default: Route all hosts through 1Password
 Host *
-{{- if eq .chezmoi.os "darwin" }}
-    IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-{{- else if eq .chezmoi.os "linux" }}
-    IdentityAgent "~/.1password/agent.sock"
-{{- end }}
+    IdentityAgent "~/.1Password/agent.sock"
     # Prevent SSH from trying every key indiscriminately if a host specifies one
     IdentitiesOnly yes
 
