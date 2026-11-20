@@ -133,5 +133,7 @@ if [[ -S "${OP_SSH_AGENT_SOCKET}" ]]; then
     OP_SSH_AGENT_SOCKET="${OP_SSH_AGENT_SOCKET_LINK}"
   fi
   export SSH_AUTH_SOCK="${OP_SSH_AGENT_SOCKET}"
+else
+  echo "1Password socket does not exist"
 fi
 
