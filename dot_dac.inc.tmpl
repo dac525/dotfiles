@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # used with goreleaser
-export GITHUB_TOKEN={{ onepasswordRead "op://1Password-CLI-Secrets/GoReleaser secret/credential" | shellQuote }}
+export GITHUB_TOKEN={{ onepasswordRead "op://Tech & Dev/GoReleaser secret/credential" | shellQuote }}
 export GITHUB_REPOSITORY_OWNER=doucol
 
 alias vim=nvim
