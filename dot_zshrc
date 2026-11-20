@@ -109,7 +109,7 @@ if [[ -n "$CURSOR_AGENT" ]]; then
 fi
 
 # Personal stuff
-[ ! -f "$HOME/.dac.inc" ] || source "$HOME/.dac.inc"
+[ ! -f "$HOME/.dac-inc" ] || source "$HOME/.dac-inc"
 
 # Define a function to grab the correct OS icon dynamically
 function get_os_icon() {
@@ -128,7 +128,10 @@ OP_SSH_AGENT_SOCKET="~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent
 if [[ -S "${OP_SSH_AGENT_SOCKET}" ]]; then
   OP_SSH_AGENT_SOCKET_LINK="~/.1Password/agent.sock"
   # force ssh through 1Password
-  [[ -S "${OP_SSH_AGENT_SOCKET_LINK}" ]] || ln -s "${OP_SSH_AGENT_SOCKET}" "${OP_SSH_AGENT_SOCKET_LINK}" &>/dev/null
-  export SSH_AUTH_SOCK="${OP_SSH_AGENT_SOCKET_LINK}"
+  if [[ ! -S "${OP_SSH_AGENT_SOCKET_LINK}" ]]; then
+    ln -s "${OP_SSH_AGENT_SOCKET}" "${OP_SSH_AGENT_SOCKET_LINK}"
+    OP_SSH_AGENT_SOCKET="${OP_SSH_AGENT_SOCKET_LINK}"
+  fi
+  export SSH_AUTH_SOCK="${OP_SSH_AGENT_SOCKET}"
 fi
 
