@@ -8,7 +8,7 @@ Include ~/.ssh/1Password/config
 
 # Global default: Route all hosts through 1Password
 Host *
-    IdentityAgent "~/.1Password/agent.sock"
+    IdentityAgent ~/.1Password/agent.sock
     # Prevent SSH from trying every key indiscriminately if a host specifies one
     IdentitiesOnly yes
 
