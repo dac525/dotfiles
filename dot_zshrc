@@ -113,11 +113,11 @@ fi
 
 # Define a function to grab the correct OS icon dynamically
 function get_os_icon() {
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        echo "" # Mac Apple Logo (U+F8FF)
-    else
-        echo "🐧" # Linux Penguin (U+1F427)
-    fi
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+    echo "" # Mac Apple Logo (U+F8FF)
+  else
+    echo "🐧" # Linux Penguin (U+1F427)
+  fi
 }
 
 # Append the icon dynamically to the start of your Oh-My-Zsh prompt
