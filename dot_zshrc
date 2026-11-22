@@ -127,7 +127,7 @@ PROMPT="\$(get_os_icon) $PROMPT"
 OP_MACOS_SSH_AGENT_SOCKET="${HOME}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 SSH_AUTH_SOCK="${HOME}/.1Password/agent.sock"
 if [[ -S "${OP_MACOS_SSH_AGENT_SOCKET}" ]]; then
-  mkdir -p "$(dirname "${OP_MACOS_SSH_AGENT_SOCKET}")"
+  mkdir -p "$(dirname "${SSH_AUTH_SOCK}")"
   if [[ ! -S "${SSH_AUTH_SOCK}" ]]; then
     ln -s "${OP_MACOS_SSH_AGENT_SOCKET}" "${SSH_AUTH_SOCK}"
   fi
