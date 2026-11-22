@@ -138,3 +138,6 @@ else
   echo "1Password ssh agent socket does not exist"
 fi
 
+# dedup our path
+typeset -U path
+
