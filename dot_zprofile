@@ -16,6 +16,9 @@ fi
 # Add local bin dirs to path
 export PATH=$HOME/bin:$HOME/.local/bin:$PATH
 
+# Add mise shims to PATH
+export PATH=~/.local/share/mise/shims:$PATH
+
 # Add Araxis merge CLI tools to PATH
 export PATH=/Applications/Araxis\ Merge.app/Contents/Utilities:$PATH
 

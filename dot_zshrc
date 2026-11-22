@@ -138,6 +138,12 @@ else
   echo "1Password ssh agent socket does not exist"
 fi
 
+# Add the mise shim dir to PATH
+export PATH=~/.local/share/mise/shims:$PATH
+
+# Activate mise
+eval "$(~/.local/bin/mise activate zsh)"
+
 # dedup our path
 typeset -U path
 
