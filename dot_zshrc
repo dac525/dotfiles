@@ -124,17 +124,17 @@ function get_os_icon() {
 PROMPT="\$(get_os_icon) $PROMPT"
 
 # Set up 1Password ssh agent socket link and export
-OP_SSH_AGENT_SOCKET="${HOME}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-if [[ -S "${OP_SSH_AGENT_SOCKET}" ]]; then
-  mkdir -p "${HOME}/.1Password"
-  OP_SSH_AGENT_SOCKET_LINK="${HOME}/.1Password/agent.sock"
-  # force ssh through 1Password
-  if [[ ! -S "${OP_SSH_AGENT_SOCKET_LINK}" ]]; then
-    ln -s "${OP_SSH_AGENT_SOCKET}" "${OP_SSH_AGENT_SOCKET_LINK}"
-    OP_SSH_AGENT_SOCKET="${OP_SSH_AGENT_SOCKET_LINK}"
+OP_MACOS_SSH_AGENT_SOCKET="${HOME}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+SSH_AUTH_SOCK="${HOME}/.1Password/agent.sock"
+if [[ -S "${OP_MACOS_SSH_AGENT_SOCKET}" ]]; then
+  mkdir -p "$(dirname "${OP_MACOS_SSH_AGENT_SOCKET}")"
+  if [[ ! -S "${SSH_AUTH_SOCK}" ]]; then
+    ln -s "${OP_MACOS_SSH_AGENT_SOCKET}" "${SSH_AUTH_SOCK}"
   fi
-  export SSH_AUTH_SOCK="${OP_SSH_AGENT_SOCKET}"
+  export SSH_AUTH_SOCK
+elif [[ -S "${SSH_AUTH_SOCK}" ]]; then
+  export SSH_AUTH_SOCK
 else
-  echo "1Password socket does not exist"
+  echo "1Password ssh agent socket does not exist"
 fi
 
