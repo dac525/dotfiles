@@ -142,7 +142,7 @@ fi
 export PATH=~/.local/share/mise/shims:$PATH
 
 # Activate mise
-eval "$(~/.local/bin/mise activate zsh)"
+eval "$(mise activate zsh)"
 
 # dedup our path
 typeset -U path
