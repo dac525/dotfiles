@@ -146,4 +146,5 @@ eval "$(~/.local/bin/mise activate zsh)"
 
 # dedup our path
 typeset -U path
+typeset -U fpath
 
