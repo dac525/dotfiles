@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 
 # used with goreleaser
-export GITHUB_TOKEN={{ onepasswordRead "op://zfbg7fiya4i5z5x5xgp52jdtja/GoReleaser secret/credential" | shellQuote }}
-export GITHUB_REPOSITORY_OWNER=doucol
+export GORELEASER_GH_TOKEN={{ onepasswordRead "op://zfbg7fiya4i5z5x5xgp52jdtja/GoReleaser secret/credential" | shellQuote }}
 
 alias vim=nvim
 alias vimrc='vim ~/.zshrc'
@@ -11,11 +10,9 @@ alias aupg='sudo apt upgrade'
 alias bupd='brew update'
 alias bupg='brew upgrade'
 alias lg=lazygit
-alias zj='zellij'
 alias p4merge='/Applications/p4merge.app/Contents/Resources/launchp4merge'
 alias cdev='cd /Users/doug/dev'
 alias cm=chezmoi
-alias gs='git status'
 
 orb() {
   ORBENV="OP_SERVICE_ACCOUNT_TOKEN" OP_SERVICE_ACCOUNT_TOKEN=$(op read "op://Private/767byrqooccuygddrgxj6toevm/credential") \
