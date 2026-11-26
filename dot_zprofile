@@ -21,3 +21,6 @@ source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 # Add mise shims to PATH
 eval "$(mise activate zsh --shims)"
 
+# At the bottom of ~/.zprofile
+typeset -U PATH path FPATH fpath
+
