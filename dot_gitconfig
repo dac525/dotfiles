@@ -11,7 +11,7 @@
 [difftool]
   prompt = false
 [difftool "araxis"]
-  cmd = "/Applications/Araxis Merge.app/Contents/Utilities/compare" -2 -wait "$LOCAL" "$REMOTE"
+  cmd = "\"/Applications/Araxis Merge.app/Contents/Utilities/compare\"" -2 -wait "$LOCAL" "$REMOTE"
 [difftool "p4merge"]
   path = /Applications/p4merge.app/Contents/MacOS/p4merge
 
@@ -21,7 +21,7 @@
 [mergetool]
   prompt = false
 [mergetool "araxis"]
-  cmd = "/Applications/Araxis Merge.app/Contents/Utilities/compare" -3 -a2 -wait -title1:"Local" -title2:"Common Ancestor" -title3:"Remote" "$LOCAL" "$BASE" "$REMOTE" "$MERGED"
+  cmd = "\"/Applications/Araxis Merge.app/Contents/Utilities/compare\"" -3 -a2 -wait -title1:"Local" -title2:"Common Ancestor" -title3:"Remote" "$LOCAL" "$BASE" "$REMOTE" "$MERGED"
   trustExitCode = false
 [mergetool "p4merge"]
   path = /Applications/p4merge.app/Contents/MacOS/p4merge
