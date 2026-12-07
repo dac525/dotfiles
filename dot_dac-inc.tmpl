@@ -28,15 +28,15 @@ function get_os_icon() {
   fi
 }
 
+# Append the icon dynamically to the start of your Oh-My-Zsh prompt
+PROMPT="\$(get_os_icon) $PROMPT"
+
 # Make sure the prompt for cursor is simple
 if [[ -n "$CURSOR_AGENT" ]]; then
   # Skip theme initialization for better compatibility
   PROMPT='%n@%m:%~%# ' # Use a minimal prompt
   RPROMPT=''
 fi
-
-# Append the icon dynamically to the start of your Oh-My-Zsh prompt
-PROMPT="\$(get_os_icon) $PROMPT"
 
 # Set up 1Password ssh agent socket link and export
 TMP_SSH_AUTH_SOCK="${HOME}/.1Password/agent.sock"
