@@ -10,6 +10,5 @@ Host *
     IdentityAgent ~/.1Password/agent.sock
     IdentitiesOnly yes
 {{- else }}
-Host *
-    IdentitiesOnly yes
+# Managed by chezmoi: uses forwarded 1Password SSH agent (SSH_AUTH_SOCK)
 {{- end }}

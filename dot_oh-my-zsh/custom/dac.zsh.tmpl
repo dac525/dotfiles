@@ -16,6 +16,8 @@ fi
     export SSH_AUTH_SOCK="$link_sock"
   fi
 }
+{{- else }}
+export MISE_IGNORED_CONFIG_PATHS="/Users/$USER/.config/mise"
 {{- end }}
 
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
@@ -43,8 +45,10 @@ function goreleaser() {
 
 {{- if eq .chezmoi.os "darwin" }}
 function orbvm() {
+  local -a workdir_args=()
+  [[ "$PWD" == "$HOME" ]] && workdir_args=(-w "/home/$USER")
   ORBENV="OP_SERVICE_ACCOUNT_TOKEN" \
     OP_SERVICE_ACCOUNT_TOKEN="$(op read 'op://Private/767byrqooccuygddrgxj6toevm/credential')" \
-    /usr/local/bin/orb -m "${1:-ubuntu}" "${@:2}"
+    /usr/local/bin/orb -m "${1:-ubuntu}" "${workdir_args[@]}" "${@:2}"
 }
 {{- end }}
