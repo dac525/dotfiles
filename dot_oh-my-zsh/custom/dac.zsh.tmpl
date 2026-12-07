@@ -1,0 +1,50 @@
+if [[ -n "$SSH_CONNECTION" ]]; then
+  export EDITOR='vim'
+else
+  export EDITOR='nvim'
+fi
+
+{{- if eq .chezmoi.os "darwin" }}
+# Silently link and export 1Password Desktop SSH agent socket on macOS
+() {
+  local op_sock="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+  local link_sock="$HOME/.1Password/agent.sock"
+  if [[ -S "$op_sock" ]]; then
+    if [[ ! -S "$link_sock" ]]; then
+      mkdir -p "${link_sock:h}" && ln -sf "$op_sock" "$link_sock"
+    fi
+    export SSH_AUTH_SOCK="$link_sock"
+  fi
+}
+{{- end }}
+
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+
+# Aliases
+alias vim='nvim'
+alias vimrc='nvim ~/.oh-my-zsh/custom/dac.zsh'
+alias lg='lazygit'
+alias cdev='cd "$HOME/dev"'
+alias cm='chezmoi'
+alias bupd='brew update'
+alias bupg='brew upgrade'
+{{- if eq .chezmoi.os "darwin" }}
+alias p4merge='/Applications/p4merge.app/Contents/Resources/launchp4merge'
+{{- else }}
+alias aupd='sudo apt update'
+alias aupg='sudo apt upgrade'
+{{- end }}
+
+# Lazy 1Password wrappers (zero secrets persisted on disk)
+function goreleaser() {
+  GORELEASER_GH_TOKEN="$(op read 'op://zfbg7fiya4i5z5x5xgp52jdtja/GoReleaser secret/credential')" \
+    command goreleaser "$@"
+}
+
+{{- if eq .chezmoi.os "darwin" }}
+function orbvm() {
+  ORBENV="OP_SERVICE_ACCOUNT_TOKEN" \
+    OP_SERVICE_ACCOUNT_TOKEN="$(op read 'op://Private/767byrqooccuygddrgxj6toevm/credential')" \
+    /usr/local/bin/orb -m "${1:-ubuntu}" "${@:2}"
+}
+{{- end }}

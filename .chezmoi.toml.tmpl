@@ -1,0 +1,29 @@
+[onepassword]
+  command = "op"
+{{ if eq .chezmoi.os "darwin" -}}
+[diff]
+  command = "/Applications/Araxis Merge.app/Contents/Utilities/compare"
+  args = [
+    "-wait",
+    "-2",
+    "-title1:Destination (Current)",
+    "-title2:Target (Rendered)",
+    "{{ "{{" }} .Destination {{ "}}" }}",
+    "{{ "{{" }} .Target {{ "}}" }}",
+  ]
+
+[merge]
+  command = "/Applications/Araxis Merge.app/Contents/Utilities/compare"
+  args = [
+    "-wait",
+    "-3",
+    "-a2",
+    "-title1:Destination (Home)",
+    "-title2:Target (Rendered)",
+    "-title3:Source (Chezmoi)",
+    "{{ "{{" }} .Destination {{ "}}" }}",
+    "{{ "{{" }} .Target {{ "}}" }}",
+    "{{ "{{" }} .Source {{ "}}" }}",
+    "{{ "{{" }} .Source {{ "}}" }}",
+  ]
+{{ end -}}

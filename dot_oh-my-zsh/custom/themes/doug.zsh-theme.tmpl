@@ -1,4 +1,10 @@
-PROMPT="%(?:%{$fg_bold[green]%}%1{➜%} :%{$fg_bold[red]%}%1{➜%} ) %{$fg[cyan]%}%~%{$reset_color%}"
+if [[ -n "$CURSOR_AGENT" ]]; then
+  PROMPT='%n@%m:%~%# '
+  RPROMPT=''
+  return
+fi
+
+PROMPT="{{ if eq .chezmoi.os "darwin" }}{{ else }}🐧{{ end }} %(?:%{$fg_bold[green]%}%1{➜%} :%{$fg_bold[red]%}%1{➜%} ) %{$fg[cyan]%}%~%{$reset_color%}"
 PROMPT+=' $(git_prompt_info)'
 
 ZSH_THEME_GIT_PROMPT_PREFIX="%{$fg_bold[blue]%}git:(%{$fg[red]%}"

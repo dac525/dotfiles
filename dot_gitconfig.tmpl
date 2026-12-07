@@ -6,6 +6,7 @@
 [init]
   defaultbranch = main
 
+{{- if eq .chezmoi.os "darwin" }}
 [diff]
   tool = araxis
 [difftool]
@@ -25,6 +26,17 @@
   trustExitCode = false
 [mergetool "p4merge"]
   path = /Applications/p4merge.app/Contents/MacOS/p4merge
+{{- else }}
+[diff]
+  tool = nvimdiff
+[difftool]
+  prompt = false
+[merge]
+  tool = nvimdiff
+  keepBackup = false
+[mergetool]
+  prompt = false
+{{- end }}
 
 [filter "lfs"]
   clean = git-lfs clean -- %f
