@@ -4,7 +4,6 @@ if [[ -n "$CURSOR_AGENT" ]]; then
   return
 fi
 
-#PROMPT="{{ if eq .chezmoi.os "darwin" }}{{ else }}🐧{{ end }} %(?:%{$fg_bold[green]%}%1{➜%} :%{$fg_bold[red]%}%1{➜%} ) %{$fg[cyan]%}%~%{$reset_color%}"
 PROMPT="{{ if eq .chezmoi.os "darwin" }}{{ else }}🐧{{ end }} %(?:%{$fg_bold[green]%}%1{➜%} :%{$fg_bold[red]%}%1{➜%} ) %{$fg[cyan]%}%~%{$reset_color%}"
 PROMPT+=' $(git_prompt_info)'
 
