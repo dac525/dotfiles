@@ -48,9 +48,7 @@
 # # Just for example:
 # resize-overlay-duration = 4s 200ms
 
-font-size = 12
-# font-family = ""
-# font-family = Hack Nerd Font
+font-size = 14
 theme = TokyoNight Night
 mouse-scroll-multiplier = 2
 scrollback-limit = 1000000000
@@ -59,5 +57,4 @@ keybind = cmd+shift+f=write_scrollback_file:open
 keybind = shift+enter=text:\x1b\r
 shell-integration-features = ssh-terminfo,ssh-env,sudo
 quit-after-last-window-closed = true
-
 
