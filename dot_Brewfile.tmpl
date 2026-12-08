@@ -1,0 +1,24 @@
+brew "ast-grep"
+brew "chezmoi"
+brew "fd"
+brew "fzf"
+brew "gh"
+brew "git"
+brew "golangci-lint"
+brew "htop"
+brew "lazygit"
+brew "neovim"
+brew "ripgrep"
+brew "wget"
+
+cask "1password-cli"
+cask "antigravity-cli"
+
+{{- if eq .chezmoi.os "darwin" }}
+brew "ollama", restart_service: :changed
+
+cask "font-jetbrains-mono-nerd-font"
+cask "ghostty"
+cask "p4v"
+cask "stats"
+{{- end }}
