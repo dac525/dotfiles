@@ -1,8 +1,23 @@
 typeset -U PATH path FPATH fpath
 
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="doug"
+ZSH_THEME="dac"
 HYPHEN_INSENSITIVE="true"
-plugins=(git kubectl golang)
+
+plugins=(
+  git 
+  golang 
+  python
+  pip 
+  node
+  npm
+  rust
+  docker
+  docker-compose
+  kubectl
+  helm
+  zsh-autosuggestions 
+  zsh-syntax-highlighting  # keep this last in the set
+)
 
 source "$ZSH/oh-my-zsh.sh"
