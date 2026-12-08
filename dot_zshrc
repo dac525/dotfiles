@@ -17,6 +17,7 @@ plugins=(
   kubectl
   helm
   vi-mode
+  mise
   zsh-autosuggestions 
   zsh-syntax-highlighting  # keep this last in the set
 )
