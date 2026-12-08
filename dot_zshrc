@@ -16,6 +16,7 @@ plugins=(
   docker-compose
   kubectl
   helm
+  vi-mode
   zsh-autosuggestions 
   zsh-syntax-highlighting  # keep this last in the set
 )
