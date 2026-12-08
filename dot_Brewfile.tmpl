@@ -1,3 +1,6 @@
+# IMPORTANT: use 'chezmoi edit --apply ~/.Brewfile' to edit this file
+
+# MacOS and Linux
 brew "ast-grep"
 brew "chezmoi"
 brew "fd"
@@ -15,6 +18,8 @@ cask "1password-cli"
 cask "antigravity-cli"
 
 {{- if eq .chezmoi.os "darwin" }}
+
+# MacOS only
 brew "ollama", restart_service: :changed
 
 cask "font-jetbrains-mono-nerd-font"
