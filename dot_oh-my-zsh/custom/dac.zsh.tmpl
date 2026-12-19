@@ -52,3 +52,5 @@ function orbvm() {
     /usr/local/bin/orb -m "${1:-ubuntu}" "${workdir_args[@]}" "${@:2}"
 }
 {{- end }}
+
+eval "$(direnv hook zsh)"
