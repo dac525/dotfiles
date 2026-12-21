@@ -18,6 +18,10 @@ fi
 }
 {{- else }}
 export MISE_IGNORED_CONFIG_PATHS="/Users/$USER/.config/mise"
+# Use local 1Password Desktop SSH agent when not over SSH (preserves forwarded agent in VMs/SSH)
+if [[ -z "$SSH_CONNECTION" && -S "$HOME/.1password/agent.sock" ]]; then
+  export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+fi
 {{- end }}
 
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
@@ -53,4 +57,4 @@ function orbvm() {
 }
 {{- end }}
 
-eval "$(direnv hook zsh)"
+(( $+commands[direnv] )) && eval "$(direnv hook zsh)"

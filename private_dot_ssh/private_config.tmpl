@@ -9,6 +9,12 @@ Include ~/.ssh/1Password/config
 Host *
     IdentityAgent ~/.1Password/agent.sock
     IdentitiesOnly yes
+{{- else if or (lookPath "1password") (stat "/opt/1Password/1password") (stat (joinPath .chezmoi.homeDir ".1password/agent.sock")) }}
+# Include 1Password managed config
+Include ~/.ssh/1Password/config
+
+Host *
+    IdentityAgent ~/.1password/agent.sock
 {{- else }}
 # Managed by chezmoi: uses forwarded 1Password SSH agent (SSH_AUTH_SOCK)
 {{- end }}

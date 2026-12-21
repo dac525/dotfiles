@@ -1,7 +1,6 @@
 README.md
 .config/nvim/lazy-lock.json
 .config/nvim/.neoconf.json
-{{ if ne .chezmoi.os "darwin" }}
+{{- if and (ne .chezmoi.os "darwin") (not (lookPath "1password")) (not (stat "/opt/1Password/1password")) (not (stat (joinPath .chezmoi.homeDir ".1password/agent.sock"))) }}
 .config/1Password/**
-.config/ghostty/**
-{{ end }}
+{{- end }}
