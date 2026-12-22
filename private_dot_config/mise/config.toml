@@ -6,7 +6,7 @@ rust = "1.100"
 uv = "latest"
 
 [settings]
-idiomatic_version_file_enable_tools = ["node"]
+idiomatic_version_file_enable_tools = ["node", "python"]
 python.uv_venv_auto = "create|source"
 
 [settings.self_update]
